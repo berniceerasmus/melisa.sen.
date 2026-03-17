@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2 Restaurant English Worksheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF6B6B;
+    --yellow: #FFD93D;
+    --mint: #6BCB77;
+    --sky: #4D96FF;
+    --lavender: #C77DFF;
+    --peach: #FFB347;
+    --white: #FFFDF7;
+    --dark: #2D2D2D;
+    --card-bg: #FFFFFF;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 32px rgba(0,0,0,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(255,107,107,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(77,150,255,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(107,203,119,0.05) 0%, transparent 60%);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FFD93D 40%, #6BCB77 70%, #4D96FF 100%);
+    padding: 56px 32px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-emoji {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 12px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(28px, 5vw, 52px);
+    color: #fff;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.92);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .badge-row {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px; margin-top: 22px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: #fff;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 920px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 36px;
+    overflow: hidden;
+    transition: box-shadow 0.25s;
+    border: 2px solid transparent;
+  }
+  .section-card:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .section-header {
+    padding: 22px 28px 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-icon {
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .section-header .tr {
+    font-size: 13px;
+    color: #777;
+    font-style: italic;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Color themes per section */
+  .s1 .section-header { background: linear-gradient(135deg, #FFF0F0, #FFE4E4); }
+  .s1 .section-icon { background: #FF6B6B; }
+  .s1 { border-color: #FFCCCC; }
+
+  .s2 .section-header { background: linear-gradient(135deg, #FFFBE8, #FFF3C4); }
+  .s2 .section-icon { background: #FFD93D; }
+  .s2 { border-color: #FFE78A; }
+
+  .s3 .section-header { background: linear-gradient(135deg, #EDFFF0, #D4F7DC); }
+  .s3 .section-icon { background: #6BCB77; }
+  .s3 { border-color: #B2EAB9; }
+
+  .s4 .section-header { background: linear-gradient(135deg, #EEF5FF, #D9EAFF); }
+  .s4 .section-icon { background: #4D96FF; }
+  .s4 { border-color: #B3D2FF; }
+
+  .s5 .section-header { background: linear-gradient(135deg, #F5EEFF, #EAD6FF); }
+  .s5 .section-icon { background: #C77DFF; }
+  .s5 { border-color: #DCBDFF; }
+
+  .s6 .section-header { background: linear-gradient(135deg, #FFF4EA, #FFE2C0); }
+  .s6 .section-icon { background: #FFB347; }
+  .s6 { border-color: #FFD4A0; }
+
+  /* ── EXPLANATION BOX ── */
+  .explanation {
+    margin: 0 28px 0;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .s1 .explanation { background: #FFF5F5; border-left: 4px solid #FF6B6B; }
+  .s2 .explanation { background: #FFFBF0; border-left: 4px solid #FFD93D; }
+  .s3 .explanation { background: #F2FFF4; border-left: 4px solid #6BCB77; }
+  .s4 .explanation { background: #F0F6FF; border-left: 4px solid #4D96FF; }
+  .s5 .explanation { background: #F8F0FF; border-left: 4px solid #C77DFF; }
+  .s6 .explanation { background: #FFF7EE; border-left: 4px solid #FFB347; }
+
+  .explanation .tr-note {
+    color: #888;
+    font-style: italic;
+    font-size: 13.5px;
+  }
+  .explanation ul {
+    margin: 10px 0 0 20px;
+  }
+  .explanation li { margin-bottom: 5px; }
+  .explanation strong { font-weight: 800; }
+
+  /* ── EXAMPLES ── */
+  .examples {
+    margin: 14px 28px 0;
+    background: #FAFAFA;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14.5px;
+  }
+  .examples p { margin-bottom: 4px; }
+  .examples .tr-ex { color: #999; font-style: italic; font-size: 13px; margin-bottom: 8px; }
+
+  /* ── EXERCISE ── */
+  .exercise {
+    padding: 20px 28px 28px;
+  }
+  .exercise h3 {
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ex-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .s1 .ex-badge { background: #FF6B6B; }
+  .s2 .ex-badge { background: #e8b800; }
+  .s3 .ex-badge { background: #4aab56; }
+  .s4 .ex-badge { background: #3a7de0; }
+  .s5 .ex-badge { background: #a855c7; }
+  .s6 .ex-badge { background: #e08040; }
+
+  .exercise ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .exercise ol li {
+    background: #F7F7F7;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    counter-increment: item;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1.5px solid #EBEBEB;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .exercise ol li:hover { background: #FFFFFF; border-color: #D0D0D0; }
+  .exercise ol li::before {
+    content: counter(item);
+    min-width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .exercise ol { counter-reset: item; }
+  .s1 .exercise ol li::before { background: #FF6B6B; }
+  .s2 .exercise ol li::before { background: #e8b800; }
+  .s3 .exercise ol li::before { background: #4aab56; }
+  .s4 .exercise ol li::before { background: #3a7de0; }
+  .s5 .exercise ol li::before { background: #a855c7; }
+  .s6 .exercise ol li::before { background: #e08040; }
+
+  /* Section 4 & 5 writing – single column */
+  .single-col ol {
+    grid-template-columns: 1fr;
+  }
+  .tr-q {
+    display: block;
+    font-size: 12.5px;
+    color: #aaa;
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  /* ── DIALOGUE BOX ── */
+  .dialogue {
+    margin: 0 28px 20px;
+    background: linear-gradient(135deg, #F8F0FF, #EEF5FF);
+    border-radius: 16px;
+    padding: 20px 24px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    border: 1.5px solid #E0CFFF;
+  }
+  .dialogue .speaker {
+    font-weight: 900;
+    color: var(--lavender);
+  }
+  .dialogue .speaker.benny { color: var(--sky); }
+  .dialogue .speaker.sofi { color: var(--coral); }
+  .dialogue p { margin-bottom: 6px; }
+  .dialogue p:last-child { margin-bottom: 0; }
+
+  /* ── VOCAB TABLE ── */
+  .vocab-scroll { overflow-x: auto; padding: 0 28px 28px; }
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 580px;
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  thead tr { background: linear-gradient(135deg, #FFB347, #FFD93D); }
+  thead th {
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 900;
+    color: #5a3a00;
+    letter-spacing: 0.4px;
+  }
+  tbody tr {
+    background: #fff;
+    transition: background 0.18s;
+  }
+  tbody tr:nth-child(even) { background: #FFFBF2; }
+  tbody tr:hover { background: #FFF3D6; }
+  tbody td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #F0E8D8;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tbody td:first-child { font-weight: 800; color: #333; }
+  tbody td:nth-child(2) { color: #888; font-style: italic; }
+  tbody td:nth-child(3) { font-size: 13px; color: #555; }
+
+  /* ── SPACER ── */
+  .spacer { height: 10px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 13px;
+    color: #bbb;
+    font-weight: 700;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .section-header { padding: 18px 18px 14px; }
+    .explanation, .exercise { padding-left: 18px; padding-right: 18px; }
+    .explanation { margin-left: 18px; margin-right: 18px; }
+    .examples { margin-left: 18px; margin-right: 18px; }
+    .dialogue { margin-left: 18px; margin-right: 18px; }
+    .vocab-scroll { padding: 0 18px 24px; }
+    .exercise ol { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🍽️</span>
+  <h1>A2 Restaurant English</h1>
+  <p>Grammar & Vocabulary Worksheet · İngilizce Çalışma Kâğıdı</p>
+  <div class="badge-row">
+    <span class="badge">🇬🇧 English</span>
+    <span class="badge">🇹🇷 Türkçe Açıklamalar</span>
+    <span class="badge">⭐ A2 Level</span>
+    <span class="badge">6 Sections · 6 Bölüm</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1 -->
+  <div class="section-card s1">
+    <div class="section-header">
+      <div class="section-icon">🔤</div>
+      <div>
+        <h2>Section 1 · Verb "Be" — am / is / are / isn't / aren't</h2>
+        <div class="tr">"Be" Fiili — am / is / are / isn't / aren't</div>
+      </div>
+    </div>
+    <div class="explanation">
+      The verb <strong>"be"</strong> is used to describe people, things, and situations.<br>
+      <span class="tr-note">"Be" fiili, insanları, nesneleri ve durumları tanımlamak için kullanılır.</span>
+      <ul>
+        <li><strong>Singular / Tekil:</strong> I <strong>am</strong> → Ben …im &nbsp;|&nbsp; He/She/It <strong>is</strong> → O …dir</li>
+        <li><strong>Plural / Çoğul:</strong> We/You/They <strong>are</strong> → Biz / Siz / Onlar …dir</li>
+        <li><strong>Negative / Olumsuz:</strong> <strong>am not · is not · are not</strong></li>
+      </ul>
+    </div>
+    <div class="examples">
+      <p>I am from China. <span class="tr-ex">→ Ben Çinliyim.</span></p>
+      <p>He isn't at work today. <span class="tr-ex">→ O bugün işte değil.</span></p>
+      <p>We are at the restaurant. <span class="tr-ex">→ Biz restorandayız.</span></p>
+    </div>
+    <div class="exercise">
+      <h3>✏️ Fill in the blanks <span class="ex-badge">10 questions</span></h3>
+      <ol>
+        <li>I ______ from England.</li>
+        <li>She ______ the manager of the restaurant.</li>
+        <li>Diego ______ at work today.</li>
+        <li>We ______ very busy.</li>
+        <li>Sofi ______ a chef, but today she is a waitress.</li>
+        <li>Shen ______ my roommate.</li>
+        <li>They ______ ready to order.</li>
+        <li>He ______ sick, so he can't work.</li>
+        <li>You ______ polite to the customers.</li>
+        <li>The toast ______ hot.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-card s2">
+    <div class="section-header">
+      <div class="section-icon">🔢</div>
+      <div>
+        <h2>Section 2 · Countable & Uncountable Nouns</h2>
+        <div class="tr">Sayılabilir ve Sayılamayan İsimler</div>
+      </div>
+    </div>
+    <div class="explanation">
+      Nouns in English can be <strong>countable</strong> or <strong>uncountable</strong>.<br>
+      <span class="tr-note">İngilizcede isimler sayılabilir veya sayılamaz olabilir.</span>
+      <ul>
+        <li><strong>Countable / Sayılabilir:</strong> Things you can count — a cup → two cups. Use <strong>is</strong> (singular) / <strong>are</strong> (plural).</li>
+        <li><strong>Uncountable / Sayılamayan:</strong> Liquids, food, materials — always use <strong>is</strong>. Example: juice, coffee, bread.</li>
+      </ul>
+    </div>
+    <div class="examples">
+      <p>The toast <strong>is</strong> hot. <span class="tr-ex">→ Tost sıcak.</span></p>
+      <p>The beans <strong>are</strong> hot. <span class="tr-ex">→ Fasulyeler sıcak.</span></p>
+      <p>Can I have some coffee, please? <span class="tr-ex">→ Biraz kahve alabilir miyim, lütfen?</span></p>
+    </div>
+    <div class="exercise">
+      <h3>✏️ Choose <em>is</em> or <em>are</em> <span class="ex-badge">10 questions</span></h3>
+      <ol>
+        <li>The toast ______ hot.</li>
+        <li>The beans ______ fresh.</li>
+        <li>The soup ______ delicious.</li>
+        <li>The cups ______ clean.</li>
+        <li>The water ______ cold.</li>
+        <li>The sandwiches ______ ready.</li>
+        <li>The bread ______ warm.</li>
+        <li>The fries ______ crunchy.</li>
+        <li>The pasta ______ tasty.</li>
+        <li>The orange juice ______ fresh.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-card s3">
+    <div class="section-header">
+      <div class="section-icon">💬</div>
+      <div>
+        <h2>Section 3 · Polite Requests & Contractions</h2>
+        <div class="tr">Kibar İstekler ve Kısaltmalar</div>
+      </div>
+    </div>
+    <div class="explanation">
+      In restaurants, polite English is important!<br>
+      <span class="tr-note">Restoranlarda kibar İngilizce kullanmak önemlidir!</span>
+      <ul>
+        <li><strong>Polite requests / Kibar istekler:</strong> Can I…? · I would like… · We'd like…</li>
+        <li><strong>Contractions / Kısaltmalar:</strong> I would → <strong>I'd</strong> &nbsp;|&nbsp; We would → <strong>We'd</strong></li>
+        <li>Don't forget <strong>"please"</strong> → <span class="tr-note">"Lütfen"'i unutmayın!</span></li>
+      </ul>
+    </div>
+    <div class="examples">
+      <p>I'd like an apple juice, please. <span class="tr-ex">→ Bir elma suyu alabilir miyim, lütfen?</span></p>
+      <p>Can I have coffee? <span class="tr-ex">→ Kahve alabilir miyim?</span></p>
+      <p>Here's your glass of cola. <span class="tr-ex">→ İşte kola bardağınız.</span></p>
+    </div>
+    <div class="exercise">
+      <h3>✏️ Choose the correct answer <span class="ex-badge">10 questions</span></h3>
+      <ol>
+        <li>______ I order a cup of coffee? <br><em>a) Am &nbsp; b) Can &nbsp; c) Are</em></li>
+        <li>I ______ like some orange juice, please. <br><em>a) am &nbsp; b) would &nbsp; c) are</em></li>
+        <li>______ your menu. <br><em>a) Here &nbsp; b) Here's &nbsp; c) Here are</em></li>
+        <li>We'd like some drinks, ______. <br><em>a) please &nbsp; b) now &nbsp; c) fast</em></li>
+        <li>He's the ______ (man who serves food). <br><em>a) waitress &nbsp; b) waiter &nbsp; c) manager</em></li>
+        <li>I ______ like a chicken sandwich, please. <br><em>a) am &nbsp; b) would &nbsp; c) are</em></li>
+        <li>______ I have a tomato soup, please? <br><em>a) Can &nbsp; b) Am &nbsp; c) Are</em></li>
+        <li>Here ______ your bread. <br><em>a) is &nbsp; b) are &nbsp; c) am</em></li>
+        <li>We ______ like pasta with white sauce, please. <br><em>a) am &nbsp; b) would &nbsp; c) are</em></li>
+        <li>I'd like a cup of coffee, ______. <br><em>a) thank you &nbsp; b) please &nbsp; c) sorry</em></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-card s4">
+    <div class="section-header">
+      <div class="section-icon">📝</div>
+      <div>
+        <h2>Section 4 · Short Answers & Writing Practice</h2>
+        <div class="tr">Kısa Cevaplar ve Yazma Pratiği</div>
+      </div>
+    </div>
+    <div class="explanation">
+      Use short sentences to answer questions about jobs, food, and polite requests.<br>
+      <span class="tr-note">Kısa cümleler kullanarak iş, yiyecek ve kibar istekler hakkında cevap verin.</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="exercise single-col">
+      <h3>✏️ Write short answers <span class="ex-badge">10 questions</span></h3>
+      <ol>
+        <li>What is Sofi's job today? <span class="tr-q">Sofi'nin işi bugün ne?</span></li>
+        <li>Why is Diego not at work? <span class="tr-q">Diego neden işte değil?</span></li>
+        <li>What would you like to drink? <span class="tr-q">Ne içmek istersiniz?</span></li>
+        <li>Write a polite order for a meal. <span class="tr-q">Kibar bir yemek siparişi yazın.</span></li>
+        <li>Who is the manager of the restaurant? <span class="tr-q">Restoranın müdürü kim?</span></li>
+        <li>Write a sentence with "I am from …" <span class="tr-q">"I am from …" ile bir cümle yazın.</span></li>
+        <li>Write a sentence with "We are …" <span class="tr-q">"We are …" ile bir cümle yazın.</span></li>
+        <li>Write a sentence with "He is …" <span class="tr-q">"He is …" ile bir cümle yazın.</span></li>
+        <li>Can you order a cup of coffee politely? <span class="tr-q">Kibarca bir fincan kahve sipariş edebilir misiniz?</span></li>
+        <li>Write one sentence using a countable noun and one using an uncountable noun. <span class="tr-q">Bir sayılabilir ve bir sayılamayan isimle cümle yazın.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-card s5">
+    <div class="section-header">
+      <div class="section-icon">📖</div>
+      <div>
+        <h2>Section 5 · Reading Comprehension</h2>
+        <div class="tr">Okuma Anlama — Restaurant Scenario</div>
+      </div>
+    </div>
+    <div class="dialogue">
+      <p>Sofi is a chef, but today she is working as a <strong>waitress</strong> because Diego is sick. <strong>Nadi</strong> is the manager. <strong>Shen</strong> is Sofi's roommate and he is from China. <strong>Benny King</strong> is a British customer.</p>
+      <br>
+      <p><span class="speaker benny">🧑 Benny:</span> &ldquo;Hello! Can I have a tomato soup and bread, please?&rdquo;</p>
+      <p><span class="speaker sofi">👩 Sofi:</span> &ldquo;Of course! Would you like some drinks?&rdquo;</p>
+      <p><span class="speaker benny">🧑 Benny:</span> &ldquo;Yes, I&rsquo;d like an apple juice, please.&rdquo;</p>
+      <p><span class="speaker sofi">👩 Sofi:</span> &ldquo;Here&rsquo;s your bread and tomato soup. Enjoy your meal!&rdquo;</p>
+    </div>
+    <div class="exercise single-col">
+      <h3>✏️ Answer the questions <span class="ex-badge">7 questions</span></h3>
+      <ol>
+        <li>Who is working as a waitress today? <span class="tr-q">Bugün garson olarak kim çalışıyor?</span></li>
+        <li>Why is Diego not at work? <span class="tr-q">Diego neden işte değil?</span></li>
+        <li>What does Benny want to eat? <span class="tr-q">Benny ne yemek istiyor?</span></li>
+        <li>What does Benny want to drink? <span class="tr-q">Benny ne içmek istiyor?</span></li>
+        <li>Who is the manager of the restaurant? <span class="tr-q">Restoranın müdürü kim?</span></li>
+        <li>Where is Shen from? <span class="tr-q">Shen nereli?</span></li>
+        <li>What is Sofi's job normally? <span class="tr-q">Sofi'nin normal işi ne?</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section-card s6">
+    <div class="section-header">
+      <div class="section-icon">📚</div>
+      <div>
+        <h2>Section 6 · Vocabulary List</h2>
+        <div class="tr">Kelime Listesi</div>
+      </div>
+    </div>
+    <div class="vocab-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>🇬🇧 English Word / Phrase</th>
+            <th>🇹🇷 Turkish Translation</th>
+            <th>💡 Example Sentence / Örnek Cümle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Chef</td><td>Şef, aşçı</td><td>Sofi is a chef.</td></tr>
+          <tr><td>Waitress</td><td>Garson (kadın)</td><td>Sofi is working as a waitress today.</td></tr>
+          <tr><td>Waiter</td><td>Garson (erkek)</td><td>Diego is a waiter.</td></tr>
+          <tr><td>Manager</td><td>Müdür</td><td>Nadi is the manager of the restaurant.</td></tr>
+          <tr><td>Miss</td><td>Bayan (evlenmemiş)</td><td>Miss Shen is my friend.</td></tr>
+          <tr><td>Mrs.</td><td>Bayan (evli)</td><td>Mrs. King is British.</td></tr>
+          <tr><td>Toast</td><td>Tost</td><td>The toast is hot.</td></tr>
+          <tr><td>Bean</td><td>Fasulye</td><td>The beans are hot.</td></tr>
+          <tr><td>Is</td><td>…dir (tekil)</td><td>He is tired.</td></tr>
+          <tr><td>Are</td><td>…dir (çoğul)</td><td>We are happy.</td></tr>
+          <tr><td>Roommate</td><td>Oda arkadaşı</td><td>Shen is my roommate.</td></tr>
+          <tr><td>Sick</td><td>Hasta</td><td>He is sick.</td></tr>
+          <tr><td>Apple juice</td><td>Elma suyu</td><td>I'd like an apple juice, please.</td></tr>
+          <tr><td>Orange juice</td><td>Portakal suyu</td><td>I would like some orange juice.</td></tr>
+          <tr><td>Cola</td><td>Kola</td><td>Here's your glass of cola.</td></tr>
+          <tr><td>Menu</td><td>Menü</td><td>Here's the menu.</td></tr>
+          <tr><td>Fresh</td><td>Taze</td><td>The orange juice is fresh.</td></tr>
+          <tr><td>Cup</td><td>Fincan</td><td>Can I order a cup of coffee?</td></tr>
+          <tr><td>Coffee</td><td>Kahve</td><td>Can I have coffee, please?</td></tr>
+          <tr><td>Newspaper</td><td>Gazete</td><td>I'm reading the newspaper.</td></tr>
+          <tr><td>Chicken sandwich</td><td>Tavuklu sandviç</td><td>I'd like a chicken sandwich.</td></tr>
+          <tr><td>French fries</td><td>Patates kızartması</td><td>I want French fries with my sandwich.</td></tr>
+          <tr><td>Tomato soup</td><td>Domates çorbası</td><td>Can I have tomato soup and bread?</td></tr>
+          <tr><td>Pasta with white sauce</td><td>Beyaz soslu makarna</td><td>I'd like pasta with white sauce.</td></tr>
+          <tr><td>Soup of the day</td><td>Günün çorbası</td><td>What is the soup of the day?</td></tr>
+          <tr><td>Bread</td><td>Ekmek</td><td>Would you like bread with your soup?</td></tr>
+          <tr><td>Polite</td><td>Kibar</td><td>Be polite to the customers.</td></tr>
+          <tr><td>Short</td><td>Kısa</td><td>This lesson is short.</td></tr>
+          <tr><td>Countable noun</td><td>Sayılabilir isim</td><td>Toast is a countable noun.</td></tr>
+          <tr><td>Uncountable noun</td><td>Sayılamayan isim</td><td>Coffee is uncountable.</td></tr>
+          <tr><td>Contraction</td><td>Kısaltma</td><td>I would → I'd</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>🍴 A2 Restaurant English Worksheet &nbsp;·&nbsp; Good luck! Başarılar! 🌟</footer>
+
+</body>
+</html>
